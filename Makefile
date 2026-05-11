@@ -39,7 +39,7 @@ clean:
 .PHONY: all clean
 
 # Configuração para os testes
-TEST_SRC   = test/test_fatorial.cpp
+TEST_SRC   = test/test_regressivo.cpp
 TEST_OBJ   = $(BIN_DIR)/test_fatorial.o
 TEST_TARGET = $(BIN_DIR)/testeRegressivo
 BIB_OBJ    = $(BIN_DIR)/bib.o
