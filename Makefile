@@ -37,3 +37,29 @@ clean:
 
 # Declara alvos que não são arquivos
 .PHONY: all clean
+
+# Configuração para os testes
+TEST_SRC   = test/test_fatorial.cpp
+TEST_OBJ   = $(BIN_DIR)/test_fatorial.o
+TEST_TARGET = $(BIN_DIR)/testeRegressivo
+BIB_OBJ    = $(BIN_DIR)/bib.o
+
+# Adiciona BIB_OBJ à lista de objetos do programa principal (se main.cpp usar bib)
+# Por enquanto, main.cpp não usa bib, mas vamos deixar preparado
+OBJECTS += $(BIB_OBJ)
+
+# Regra para compilar bib.cpp (se existir)
+$(BIB_OBJ): $(SRC_DIR)/bib.cpp $(SRC_DIR)/bib.hpp
+	$(CXX) $(CXXFLAGS) -c $(SRC_DIR)/bib.cpp -o $@
+
+# Regra para compilar o teste
+$(TEST_OBJ): $(TEST_SRC) $(SRC_DIR)/bib.hpp
+	$(CXX) $(CXXFLAGS) -c $(TEST_SRC) -o $@
+
+# Linkagem do executável de teste
+$(TEST_TARGET): $(TEST_OBJ) $(BIB_OBJ)
+	$(CXX) $(CXXFLAGS) $^ -o $@
+
+# Atualiza o alvo all para gerar também o teste
+all: $(BIN_DIR) $(TARGET) $(TEST_TARGET)
+
