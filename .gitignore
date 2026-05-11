@@ -1,0 +1,17 @@
+# Diretório de binários
+bin/
+
+# Arquivos objeto e bibliotecas
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.exe
+*.out
+
+# Arquivos de editor/IDE
+.vscode/
+.idea/
+*.swp
+*~
